@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations | Wanderlust Adventures</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --text-light: #666;
+            --bg-light: #fafafa;
+            --border-color: #e5e5e5;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background: #fff;
+            font-size: 16px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Country Sections */
+        .country-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .country-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .country-flag {
+            font-size: 3.5rem;
+            margin-right: 1.5rem;
+        }
+
+        .country-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .city-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .city-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .city-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .city-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+        }
+
+        .city-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: gap 0.3s;
+            gap: 0.5rem;
+        }
+
+        .city-link:hover {
+            gap: 1rem;
+        }
+
+        .city-link::after {
+            content: '→';
+            transition: transform 0.3s;
+        }
+
+        .city-link:hover::after {
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: #ecf0f1;
+            padding: 4rem 2rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #bdc3c7;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #34495e;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid #34495e;
+            text-align: center;
+            color: #95a5a6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .country-section {
+                padding: 2rem;
+            }
+
+            .country-title {
+                font-size: 2rem;
+            }
+
+            .country-flag {
+                font-size: 2.5rem;
+                margin-right: 1rem;
+            }
+
+            .cities-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 3rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav>
+            <a href="travel-blog.html" class="logo">Wanderlust</a>
+            <ul class="nav-links">
+                <li><a href="travel-blog.html">Home</a></li>
+                <li><a href="travel-blog.html#blog">Stories</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>Asian Destinations</h1>
+            <p>Explore the vibrant cities and rich cultures across Asia</p>
+        </div>
+
+        <!-- Japan -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇯🇵</div>
+                <h2 class="country-title">Japan</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Tokyo</h3>
+                    <p>The bustling capital city where traditional culture meets cutting-edge technology. Explore ancient temples, modern skyscrapers, and world-class cuisine.</p>
+                    <a href="#" class="city-link">Explore Tokyo</a>
+                </div>
+                <div class="city-card">
+                    <h3>Kyoto</h3>
+                    <p>Former imperial capital with thousands of temples, traditional gardens, and geisha districts. Experience Japan's cultural heart.</p>
+                    <a href="#" class="city-link">Explore Kyoto</a>
+                </div>
+                <div class="city-card">
+                    <h3>Osaka</h3>
+                    <p>Known as Japan's kitchen, this vibrant city offers incredible street food, modern architecture, and a friendly, laid-back atmosphere.</p>
+                    <a href="#" class="city-link">Explore Osaka</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thailand -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇹🇭</div>
+                <h2 class="country-title">Thailand</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Bangkok</h3>
+                    <p>A dynamic metropolis with ornate temples, bustling markets, and vibrant nightlife. Experience the perfect blend of old and new.</p>
+                    <a href="#" class="city-link">Explore Bangkok</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Singapore -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇸🇬</div>
+                <h2 class="country-title">Singapore</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Singapore</h3>
+                    <p>A modern city-state known for its cleanliness, stunning architecture, world-class shopping, and diverse food scene from hawker centers to Michelin-starred restaurants.</p>
+                    <a href="#" class="city-link">Explore Singapore</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Malaysia -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇲🇾</div>
+                <h2 class="country-title">Malaysia</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Kuala Lumpur</h3>
+                    <p>The vibrant capital featuring the iconic Petronas Towers, diverse neighborhoods, incredible street food, and a mix of Malay, Chinese, and Indian cultures.</p>
+                    <a href="#" class="city-link">Explore Kuala Lumpur</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- South Korea -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇰🇷</div>
+                <h2 class="country-title">South Korea</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Seoul</h3>
+                    <p>A modern megacity that perfectly balances ancient palaces and temples with cutting-edge technology and K-pop culture.</p>
+                    <a href="#" class="city-link">Explore Seoul</a>
+                </div>
+                <div class="city-card">
+                    <h3>Busan</h3>
+                    <p>Korea's second-largest city, known for beautiful beaches, fresh seafood, and the colorful Gamcheon Culture Village.</p>
+                    <a href="#" class="city-link">Explore Busan</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- China -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇨🇳</div>
+                <h2 class="country-title">China</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Beijing</h3>
+                    <p>The capital city home to the Forbidden City, Great Wall, and Tiananmen Square. Rich in history and culture.</p>
+                    <a href="#" class="city-link">Explore Beijing</a>
+                </div>
+                <div class="city-card">
+                    <h3>Shanghai</h3>
+                    <p>China's financial hub with stunning skyline, historic Bund waterfront, and vibrant arts scene.</p>
+                    <a href="#" class="city-link">Explore Shanghai</a>
+                </div>
+                <div class="city-card">
+                    <h3>Hong Kong</h3>
+                    <p>A dynamic city where East meets West, famous for its skyline, dim sum, and bustling markets.</p>
+                    <a href="#" class="city-link">Explore Hong Kong</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vietnam -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇻🇳</div>
+                <h2 class="country-title">Vietnam</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Ho Chi Minh City</h3>
+                    <p>Formerly Saigon, this energetic city offers delicious street food, war history, and vibrant nightlife.</p>
+                    <a href="#" class="city-link">Explore Ho Chi Minh City</a>
+                </div>
+                <div class="city-card">
+                    <h3>Hanoi</h3>
+                    <p>The charming capital with French colonial architecture, ancient temples, and incredible pho on every corner.</p>
+                    <a href="#" class="city-link">Explore Hanoi</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- India -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇮🇳</div>
+                <h2 class="country-title">India</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Mumbai</h3>
+                    <p>India's financial capital and Bollywood hub, known for its bustling streets, historic Gateway of India, and vibrant food scene.</p>
+                    <a href="#" class="city-link">Explore Mumbai</a>
+                </div>
+                <div class="city-card">
+                    <h3>Delhi</h3>
+                    <p>The capital city featuring ancient monuments, Mughal architecture, and a rich tapestry of cultures and cuisines.</p>
+                    <a href="#" class="city-link">Explore Delhi</a>
+                </div>
+                <div class="city-card">
+                    <h3>Bangalore</h3>
+                    <p>Known as India's Silicon Valley, this tech hub also offers beautiful gardens, craft breweries, and a laid-back vibe.</p>
+                    <a href="#" class="city-link">Explore Bangalore</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Indonesia -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇮🇩</div>
+                <h2 class="country-title">Indonesia</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Jakarta</h3>
+                    <p>The massive capital city with diverse neighborhoods, incredible street food, and a mix of traditional and modern culture.</p>
+                    <a href="#" class="city-link">Explore Jakarta</a>
+                </div>
+                <div class="city-card">
+                    <h3>Bali</h3>
+                    <p>The Island of Gods, famous for stunning beaches, ancient temples, rice terraces, and a vibrant spiritual culture.</p>
+                    <a href="#" class="city-link">Explore Bali</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philippines -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇵🇭</div>
+                <h2 class="country-title">Philippines</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Manila</h3>
+                    <p>The bustling capital with Spanish colonial history, modern malls, and a vibrant food scene influenced by various cultures.</p>
+                    <a href="#" class="city-link">Explore Manila</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Taiwan -->
+        <section class="country-section">
+            <div class="country-header">
+                <div class="country-flag">🇹🇼</div>
+                <h2 class="country-title">Taiwan</h2>
+            </div>
+            <div class="cities-grid">
+                <div class="city-card">
+                    <h3>Taipei</h3>
+                    <p>The vibrant capital known for night markets, street food, the iconic Taipei 101, and traditional temples.</p>
+                    <a href="#" class="city-link">Explore Taipei</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About</h4>
+                <p>Sharing authentic travel experiences, destination guides, and stories from our adventures around the world.</p>
+                <div class="social-links">
+                    <a href="#">📷</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📘</a>
+                    <a href="#">▶</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <p><a href="travel-blog.html">Home</a></p>
+                <p><a href="destinations.html">Destinations</a></p>
+                <p><a href="about.html">About Us</a></p>
+                <p><a href="#contact">Contact</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Destinations</h4>
+                <p><a href="destinations.html">Asia</a></p>
+                <p><a href="destinations.html">Europe</a></p>
+                <p><a href="destinations.html">Americas</a></p>
+                <p><a href="destinations.html">Oceania</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Wanderlust Adventures. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
